@@ -25,7 +25,7 @@ namespace bench
 {
 using Clock = std::chrono::steady_clock;
 
-struct BoundedLosslessQuillFrontendOptions
+struct BoundedLosslessQuillFrontendOptions : quill::FrontendOptions
 {
   static constexpr quill::QueueType queue_type = quill::QueueType::BoundedBlocking;
   static constexpr size_t initial_queue_capacity = ASYNC_QUEUE_BYTE_CAPACITY;
@@ -137,19 +137,19 @@ private:
     , const std::string& loggerName
     , int unique)
   {
+    quill::PatternFormatterOptions pattern;
+    pattern.format_pattern = "%(message)";
+
     if (mode == BenchMode::Null)
     {
       auto sink = QuillFrontend::create_or_get_sink<quill::NullSink>(
         "quill_null_" + std::to_string(unique));
-      Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sink));
+      Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sink), pattern);
       return Logger != nullptr;
     }
 
     std::vector<std::shared_ptr<quill::Sink>> sinks;
     AddLatencySinks(sinks, mode, filePath, unique);
-
-    quill::PatternFormatterOptions pattern;
-    pattern.format_pattern = "%(message)";
 
     Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sinks), pattern);
     return Logger != nullptr;
@@ -161,19 +161,19 @@ private:
     , const std::string& loggerName
     , int unique)
   {
+    quill::PatternFormatterOptions pattern;
+    pattern.format_pattern = "%(message)";
+
     if (mode == BenchMode::Null)
     {
       auto sink = QuillFrontend::create_or_get_sink<quill::NullSink>(
         "quill_null_" + std::to_string(unique));
-      Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sink));
+      Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sink), pattern);
       return Logger != nullptr;
     }
 
     std::vector<std::shared_ptr<quill::Sink>> sinks;
     AddThroughputSinks(sinks, mode, filePath, unique);
-
-    quill::PatternFormatterOptions pattern;
-    pattern.format_pattern = "%(message)";
 
     Logger = QuillFrontend::create_or_get_logger(loggerName, std::move(sinks), pattern);
     return Logger != nullptr;

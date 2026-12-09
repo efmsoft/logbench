@@ -140,7 +140,7 @@ if (BENCH_WITH_QUILL)
   FetchContent_Declare(
     quill
     GIT_REPOSITORY https://github.com/odygrd/quill.git
-    GIT_TAG v10.0.1
+    GIT_TAG v14.1.0
     GIT_SHALLOW TRUE)
   FetchContent_MakeAvailable(quill)
 
